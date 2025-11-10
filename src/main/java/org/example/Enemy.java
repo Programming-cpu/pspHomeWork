@@ -9,7 +9,7 @@ public class Enemy extends Circle {
     private double speed;
     private int[][] path;
     private int gridSize;
-    private double cellProgress=0;
+
     private int position = 0;
     private boolean dead = false;
 

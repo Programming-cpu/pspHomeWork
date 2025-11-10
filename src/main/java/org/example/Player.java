@@ -27,6 +27,10 @@ public class Player {
         root.getChildren().add(resourcesText);
     }
 
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
     public void takeDamage(int damage) {
         hp -= damage;
         if (hp <= 0) {

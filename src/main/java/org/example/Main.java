@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -41,25 +42,33 @@ public class Main extends Application {
         TowerManager towerManager = arena.towerManagerFactory();
 
         Button btnRed = createButton("RED", scene, root, towerManager);
-        Button btnGreen = createButton("GREEN", scene, root, towerManager);
+        //Button btnGreen = createButton("GREEN", scene, root, towerManager);
 
         scene.setOnMouseMoved(arena::manageMouse);
 
-        AnimationTimer timer = getAnimationTimer(window, arena, enemyManager, player);
+        AnimationTimer timer = getAnimationTimer(gc, arena, enemyManager, player);
         timer.start();
     }
 
 
-    private static AnimationTimer getAnimationTimer(Window window, Arena arena, EnemyManager enemyManager, Player player) throws IOException {
+    private static AnimationTimer getAnimationTimer(GraphicsContext gc, Arena arena, EnemyManager enemyManager, Player player) throws IOException {
         double[] dx = {2};
 
         // Game loop
         return new AnimationTimer() {
             @Override
             public void handle(long now) {
-                enemyManager.moveEnemies();
-                player.managePlayer();
-                arena.manageTowers();
+                if(enemyManager.isWavesComplete() && enemyManager.getEnemies().isEmpty()){
+                    arena.victory();
+                }
+                else if (player.isGameOver()){
+                    arena.gameOver();
+                }
+                else {
+                    enemyManager.moveEnemies();
+                    player.managePlayer();
+                    arena.manageTowers();
+                }
             }
         };
     }

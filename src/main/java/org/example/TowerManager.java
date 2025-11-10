@@ -69,6 +69,9 @@ public class TowerManager {
             hoverRect = null;
         }
     }
+    public void clearTowers(){
+        root.getChildren().removeAll(towers);
+    }
     public void manageTowers(){
         for (Tower tower : towers) {
             tower.manageTower();

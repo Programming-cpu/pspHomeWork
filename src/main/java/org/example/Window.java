@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class Window {
@@ -59,6 +60,11 @@ public class Window {
         }
         graphicsContext.setFill(Color.GREEN);
         graphicsContext.fillRect(pathTiles[pathTiles.length-1][0], pathTiles[pathTiles.length-1][1], gridSize, gridSize);
+    }
+
+    public Text setOver(String text){
+        graphicsContext.clearRect(0, 0, width, height);
+        return new Text((double) width /2-50, (double) height /2, text);
     }
 
 }

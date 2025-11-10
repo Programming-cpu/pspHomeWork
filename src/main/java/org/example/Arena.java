@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.lang.reflect.Array;
@@ -110,5 +111,20 @@ public class Arena {
     public TowerManager towerManagerFactory(){
         towerManager = new TowerManager(root, pathTiles, gridSize, this, player, enemyManager);
         return towerManager;
+    }
+
+    public void victory(){
+        Text victoryText = window.setOver("You Won");
+        towerManager.clearTowers();
+        victoryText.setFill(Color.WHITE);
+        victoryText.setStyle("-fx-font-size: 48px;");
+        root.getChildren().add(victoryText);
+    }
+    public void gameOver(){
+        Text loseText = window.setOver("You Lost");
+        towerManager.clearTowers();
+        loseText.setFill(Color.WHITE);
+        loseText.setStyle("-fx-font-size: 48px;");
+        root.getChildren().add(loseText);
     }
 }

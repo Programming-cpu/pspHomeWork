@@ -17,6 +17,7 @@ public class EnemyManager {
     private int gridSize;
     private Group root;
     private Player player;
+    private boolean wavesComplete = false;
 
     public EnemyManager(int[] start, int[][] pathTiles, int gridSize, Group root,  Player player) {
         this.start = start;
@@ -24,6 +25,10 @@ public class EnemyManager {
         this.gridSize = gridSize;
         this.root = root;
         this.player = player;
+    }
+
+    public boolean isWavesComplete() {
+        return wavesComplete;
     }
 
     public List<Enemy> getEnemies() {
@@ -79,9 +84,14 @@ public class EnemyManager {
         }
 
         wave.setOnFinished(e -> {
-            PauseTransition nextWaveDelay = new PauseTransition(Duration.seconds(5));
-            nextWaveDelay.setOnFinished(ev -> spawnWave((int)(startEnemyCount + waveId /4), startEnemyCount,waveId+1));
-            nextWaveDelay.play();
+            if(waveId <=3) {
+                PauseTransition nextWaveDelay = new PauseTransition(Duration.seconds(5));
+                nextWaveDelay.setOnFinished(ev -> spawnWave((int) (startEnemyCount + waveId / 4), startEnemyCount, waveId + 1));
+                nextWaveDelay.play();
+            }
+            else {
+                wavesComplete = true;
+            }
         });
 
         wave.play();
