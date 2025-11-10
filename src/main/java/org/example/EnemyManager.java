@@ -1,0 +1,89 @@
+package org.example;
+
+import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
+import javafx.scene.Group;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class EnemyManager {
+    private final List<Enemy> enemies = new ArrayList<>();
+    private int[] start;
+    private int[][] pathTiles;
+    private int gridSize;
+    private Group root;
+    private Player player;
+
+    public EnemyManager(int[] start, int[][] pathTiles, int gridSize, Group root,  Player player) {
+        this.start = start;
+        this.pathTiles = pathTiles;
+        this.gridSize = gridSize;
+        this.root = root;
+        this.player = player;
+    }
+
+    public List<Enemy> getEnemies() {
+        return enemies;
+    }
+
+    public void moveEnemies() {
+        List<Enemy> toRemove = new ArrayList<>();
+        for (Enemy e: enemies) {
+            double targetX=pathTiles[e.getPosition()][0]+0.5*gridSize;
+            double targetY=pathTiles[e.getPosition()][1]+0.5*gridSize;
+
+            double dx = targetX - e.getCenterX();
+            double dy = targetY - e.getCenterY();
+            double distance = Math.sqrt(dx*dx + dy*dy);
+
+            if (distance < e.getSpeed()) {
+                e.move();
+                if (e.getPosition() > pathTiles.length - 1) {
+                    toRemove.add(e);
+                    player.takeDamage(e.getDamage());
+                }
+            }
+            else if(e.isDead()){
+                toRemove.add(e);
+                player.addResources();
+            }
+            else {
+                e.setCenterX(e.getCenterX() + dx / distance * e.getSpeed());
+                e.setCenterY(e.getCenterY() + dy / distance * e.getSpeed());
+            }
+        }
+        enemies.removeAll(toRemove);
+        root.getChildren().removeAll(toRemove);
+    }
+
+    public void spawnEnemy(int waveId){
+        int speed = 5 + (int)(Math.random() * 11);
+        Enemy enemy = new Enemy((start[0]+2.5)*gridSize, (start[1]+2.5)*gridSize, (double)45/(0.5*speed), Color.RED, (int)Math.sqrt(2*waveId), 10*Math.sqrt(2*waveId)/(0.05*speed), speed, pathTiles, gridSize);
+        enemies.add(enemy);
+        root.getChildren().add(enemy);
+    }
+
+    public void spawnWave(int enemyCount, int startEnemyCount, int waveId) {
+        Timeline wave = new Timeline();
+
+        for (int i = 0; i < enemyCount; i++) {
+            int index = i;
+            wave.getKeyFrames().add(new KeyFrame(
+                    Duration.seconds(i),
+                    e -> spawnEnemy(waveId)
+            ));
+        }
+
+        wave.setOnFinished(e -> {
+            PauseTransition nextWaveDelay = new PauseTransition(Duration.seconds(5));
+            nextWaveDelay.setOnFinished(ev -> spawnWave((int)(startEnemyCount + waveId /4), startEnemyCount,waveId+1));
+            nextWaveDelay.play();
+        });
+
+        wave.play();
+    }
+}

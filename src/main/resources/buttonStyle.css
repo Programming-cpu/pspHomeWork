@@ -1,0 +1,10 @@
+.my-button {
+    -fx-background-color: #333333;
+    -fx-text-fill: #CCCCCC;
+    -fx-border-color: #555555;
+    -fx-border-width: 3px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-pref-height: 50px;
+    -fx-font-size: 14px;
+}
