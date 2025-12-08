@@ -1,9 +1,9 @@
 import javafx.embed.swing.JFXPanel;
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
-import org.example.Bullet;
-import org.example.Enemy;
-import org.example.EnemyManager;
+import org.example.towerLogic.Bullet;
+import org.example.enemyLogic.Enemy;
+import org.example.enemyLogic.EnemyManager;
 import org.example.towerLogic.TowerRed;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;

@@ -7,8 +7,8 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
-import org.example.Enemy;
-import org.example.EnemyManager;
+import org.example.enemyLogic.Enemy;
+import org.example.enemyLogic.EnemyManager;
 
 public class TowerGreen extends Tower {
     private Circle towerRange = null;

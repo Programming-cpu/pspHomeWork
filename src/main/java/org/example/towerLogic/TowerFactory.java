@@ -1,7 +1,7 @@
 package org.example.towerLogic;
 
 import javafx.scene.Group;
-import org.example.EnemyManager;
+import org.example.enemyLogic.EnemyManager;
 
 public class TowerFactory {
     public Tower createTower(TowerType type, double[] mouseXY, int gridSize, Group root, EnemyManager enemyManager) {

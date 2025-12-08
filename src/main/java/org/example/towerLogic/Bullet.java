@@ -1,4 +1,4 @@
-package org.example;
+package org.example.towerLogic;
 
 import javafx.scene.shape.Rectangle;
 

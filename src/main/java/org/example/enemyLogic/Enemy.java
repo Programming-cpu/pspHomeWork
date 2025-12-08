@@ -1,4 +1,4 @@
-package org.example;
+package org.example.enemyLogic;
 
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;

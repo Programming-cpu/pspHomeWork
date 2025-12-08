@@ -4,7 +4,7 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import org.example.Arena;
-import org.example.EnemyManager;
+import org.example.enemyLogic.EnemyManager;
 import org.example.Player;
 
 import java.util.ArrayList;

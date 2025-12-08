@@ -1,4 +1,4 @@
-package org.example;
+package org.example.enemyLogic;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -6,6 +6,7 @@ import javafx.animation.Timeline;
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
+import org.example.Player;
 
 import java.util.ArrayList;
 import java.util.List;

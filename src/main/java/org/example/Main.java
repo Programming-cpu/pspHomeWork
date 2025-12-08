@@ -9,6 +9,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import org.example.enemyLogic.EnemyManager;
 import org.example.towerLogic.TowerManager;
 import org.example.towerLogic.TowerType;
 
