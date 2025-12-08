@@ -1,15 +1,14 @@
 package org.example;
 
 import javafx.scene.Group;
-import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
+import org.example.towerLogic.TowerManager;
 
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 
@@ -18,12 +17,9 @@ public class Arena {
     private int gridSize;
     private int[] start;
     private String path;
-    private int[][] pathTiles;
+    private static int[][] pathTiles;
     private ArrayList<int[]> towerTiles = new ArrayList<>();
     private final Group root;
-    private final Player player;
-    private TowerManager towerManager;
-    private EnemyManager enemyManager;
     private double mouseX, mouseY;
 
     public Arena(Window window, int gridSize, Group root, Player player) throws IOException {
@@ -31,37 +27,42 @@ public class Arena {
         this.window = window;
         this.gridSize = gridSize;
         this.root = root;
-        this.player = player;
         String[] parts = arena.getFirst().split(" ");
         this.start = new int[]{
                 Integer.parseInt(parts[0]),
                 Integer.parseInt(parts[1])
         };
         this.path = arena.getLast();
-        this.pathTiles = new int[this.path.length()+1][2];
-        int x = (start[0]+2)*gridSize;
-        int y = (start[1]+2)*gridSize;
-        this.pathTiles[0][0] = x;
-        this.pathTiles[0][1] = y;
-        for(int i=1; i<this.path.length()+1; i++){
-            switch (this.path.charAt(i-1)){
+        this.pathTiles = createPathTiles(gridSize);
+    }
+
+    private int[][] createPathTiles(int gridSize) {
+        int[][] pathTiles = new int[path.length()+1][2];
+        int x = (start[0]+2)* gridSize;
+        int y = (start[1]+2)* gridSize;
+        pathTiles[0][0] = x;
+        pathTiles[0][1] = y;
+        for(int i=1; i<path.length()+1; i++){
+            switch (path.charAt(i-1)){
                 case 'l':
-                    x-=gridSize;
+                    x-= gridSize;
                     break;
                 case 'r':
-                    x+=gridSize;
+                    x+= gridSize;
                     break;
                 case 'u':
-                    y-=gridSize;
+                    y-= gridSize;
                     break;
                 case 'd':
-                    y+=gridSize;
+                    y+= gridSize;
                     break;
             }
-            this.pathTiles[i][0] = x;
-            this.pathTiles[i][1] = y;
+            pathTiles[i][0] = x;
+            pathTiles[i][1] = y;
         }
+        return pathTiles;
     }
+
     public void drawArena(){
         window.drawGrid();
         window.drawTiles(pathTiles);
@@ -70,14 +71,6 @@ public class Arena {
     public void manageMouse(MouseEvent e){
         mouseX = e.getX();
         mouseY = e.getY();
-    }
-    public void manageTowers(){
-        if(towerManager.getHoverTower()!=null){
-            Rectangle hover = towerManager.getHoverRect();
-            hover.setX(mouseX-0.5*gridSize);
-            hover.setY(mouseY-0.5*gridSize);
-        }
-        towerManager.manageTowers();
     }
 
     public double[] mouseCoordinatesForTower(){
@@ -103,12 +96,35 @@ public class Arena {
         return new double[]{mouseX, mouseY};
     }
 
-    public EnemyManager enemyManagerFactory(){
-        enemyManager = new EnemyManager(start, pathTiles, gridSize, root, player);
-        return enemyManager;
+    public static int[][] getPathTiles() {
+        return pathTiles;
     }
-    public TowerManager towerManagerFactory(){
-        towerManager = new TowerManager(root, pathTiles, gridSize, this, player, enemyManager);
-        return towerManager;
+
+    public int[] getStart() {
+        return start;
+    }
+
+    public double getMouseX() {
+        return mouseX;
+    }
+
+    public double getMouseY() {
+        return mouseY;
+    }
+
+    public void victory(TowerManager towerManager){
+        Text victoryText = window.setOver("You Won");
+        setGameEndStyle(victoryText, towerManager);
+    }
+    public void gameOver(TowerManager towerManager){
+        Text loseText = window.setOver("You Lost");
+        setGameEndStyle(loseText, towerManager);
+    }
+
+    private void setGameEndStyle(Text text, TowerManager towerManager){
+        towerManager.clearTowers();
+        text.setFill(Color.WHITE);
+        text.setStyle("-fx-font-size: 48px;");
+        root.getChildren().add(text);
     }
 }

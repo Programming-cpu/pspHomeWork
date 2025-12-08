@@ -8,78 +8,85 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import org.example.towerLogic.TowerManager;
+import org.example.towerLogic.TowerType;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 public class Main extends Application {
+    public static final int GRID_SIZE = 50;
+    public static final int HEIGHT = 810;
+    public static final int WIDTH = 1440;
+    public static final int PLAYER_HEALTH = 20;
+    public static final int DIFF_SCALING_POINT = 4;
+    public static final int DIFF_START_ENEMY_COUNT = 5;
+    public static final int BUTTON_TOP = 50;
+    public static final int BUTTON_LEFT = 300;
+    public static final int BUTTON_SPACE = 200;
+
+
     @Override
     public void start(Stage stage) throws IOException {
-        int gridSize = 50;
-        int height = 810;
-        int width = 1440;
         Group root = new Group();
-        Scene scene = new Scene(root, width, height, Color.BLACK);
-
-        Canvas gridCanvas = new Canvas(width, height);
+        Scene scene = new Scene(root, WIDTH, HEIGHT, Color.BLACK);
+        Canvas gridCanvas = new Canvas(WIDTH, HEIGHT);
         GraphicsContext gc = gridCanvas.getGraphicsContext2D();
-
-        Window window = new Window(gridSize, height, width, root, scene, gridCanvas, gc);
+        Window window = new Window(GRID_SIZE, HEIGHT, WIDTH, root, scene, gridCanvas, gc);
         window.initialize(stage);
-        Player player =  new Player(20, root);
-        Arena arena = new Arena(window, gridSize, root, player);
+        Player player =  new Player(PLAYER_HEALTH, root);
+        Arena arena = new Arena(window, GRID_SIZE, root, player);
         arena.drawArena();
-
-        EnemyManager enemyManager = arena.enemyManagerFactory();
-        enemyManager.spawnWave(5, 5, 1);
-
-        TowerManager towerManager = arena.towerManagerFactory();
-
-        Button btnRed = createButton("RED", scene, root, towerManager);
-        Button btnGreen = createButton("GREEN", scene, root, towerManager);
-
+        EnemyManager enemyManager = new EnemyManager(arena.getStart(), arena.getPathTiles(), GRID_SIZE, root, player);
+        enemyManager.spawnWave(DIFF_START_ENEMY_COUNT, DIFF_START_ENEMY_COUNT, DIFF_SCALING_POINT);
+        TowerManager towerManager = new TowerManager(root, GRID_SIZE, arena, player, enemyManager);
+        createButtons(scene, root, towerManager);
         scene.setOnMouseMoved(arena::manageMouse);
-
-        AnimationTimer timer = getAnimationTimer(window, arena, enemyManager, player);
+        AnimationTimer timer = getAnimationTimer(towerManager, arena, enemyManager, player);
         timer.start();
     }
 
-
-    private static AnimationTimer getAnimationTimer(Window window, Arena arena, EnemyManager enemyManager, Player player) throws IOException {
-        double[] dx = {2};
+    private static AnimationTimer getAnimationTimer(TowerManager towerManager, Arena arena, EnemyManager enemyManager, Player player) {
 
         // Game loop
         return new AnimationTimer() {
             @Override
             public void handle(long now) {
-                enemyManager.moveEnemies();
-                player.managePlayer();
-                arena.manageTowers();
+                if(enemyManager.isWavesComplete() && enemyManager.getEnemies().isEmpty()){
+                    arena.victory(towerManager);
+                }
+                else if (player.isGameOver()){
+                    arena.gameOver(towerManager);
+                }
+                else {
+                    enemyManager.moveEnemies();
+                    player.managePlayer();
+                    towerManager.manageTowers();
+                }
             }
         };
     }
 
-    public Button createButton(String type, Scene scene, Group root, TowerManager towerManager) {
-        Button btn = new Button(type + " Tower");
-        btn.setLayoutY(50);
-
-        if(Objects.equals(type, "RED")){
-            btn.setLayoutX(400);
-        } else if(Objects.equals(type, "GREEN")){
-            btn.setLayoutX(900);
+    private void createButtons(Scene scene, Group root, TowerManager towerManager) {
+        int i = 0;
+        for (TowerType type : TowerType.values()) {
+            createButton(type, scene, root, towerManager, BUTTON_LEFT + BUTTON_SPACE*i);
+            i++;
         }
+    }
 
-        btn.setStyle("-fx-background-color: " + type.toLowerCase() + ";");
+    public void createButton(TowerType type, Scene scene, Group root, TowerManager towerManager, int posx) {
+        Button btn = new Button(type + " Tower");
+        btn.setLayoutY(BUTTON_TOP);
+
+        btn.setLayoutX(posx);
+
+        btn.setStyle("-fx-background-color: " + String.valueOf(type).toLowerCase() + ";");
         btn.setOnAction(e -> towerManager.getTower(type));
         btn.getStyleClass().add("my-button");
-        scene.getStylesheets().add(getClass().getResource("/buttonStyle.css").toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/buttonStyle.css")).toExternalForm());
         root.getChildren().add(btn);
-        return btn;
     }
 
     public static void main(String[] args) {

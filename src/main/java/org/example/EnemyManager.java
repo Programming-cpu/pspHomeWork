@@ -11,12 +11,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EnemyManager {
+    public static final int WAVE_DELAY = 5;
+    public static final int TOTAL_WAVES = 10;
     private final List<Enemy> enemies = new ArrayList<>();
     private int[] start;
     private int[][] pathTiles;
     private int gridSize;
     private Group root;
     private Player player;
+    private boolean wavesComplete = false;
 
     public EnemyManager(int[] start, int[][] pathTiles, int gridSize, Group root,  Player player) {
         this.start = start;
@@ -24,6 +27,10 @@ public class EnemyManager {
         this.gridSize = gridSize;
         this.root = root;
         this.player = player;
+    }
+
+    public boolean isWavesComplete() {
+        return wavesComplete;
     }
 
     public List<Enemy> getEnemies() {
@@ -71,7 +78,6 @@ public class EnemyManager {
         Timeline wave = new Timeline();
 
         for (int i = 0; i < enemyCount; i++) {
-            int index = i;
             wave.getKeyFrames().add(new KeyFrame(
                     Duration.seconds(i),
                     e -> spawnEnemy(waveId)
@@ -79,11 +85,17 @@ public class EnemyManager {
         }
 
         wave.setOnFinished(e -> {
-            PauseTransition nextWaveDelay = new PauseTransition(Duration.seconds(5));
-            nextWaveDelay.setOnFinished(ev -> spawnWave((int)(startEnemyCount + waveId /4), startEnemyCount,waveId+1));
-            nextWaveDelay.play();
+            if(waveId <=TOTAL_WAVES) {
+                PauseTransition nextWaveDelay = new PauseTransition(Duration.seconds(WAVE_DELAY));
+                nextWaveDelay.setOnFinished(ev -> spawnWave((int) (startEnemyCount + waveId / 4), startEnemyCount, waveId + 1));
+                nextWaveDelay.play();
+            }
+            else {
+                wavesComplete = true;
+            }
         });
 
         wave.play();
     }
+
 }

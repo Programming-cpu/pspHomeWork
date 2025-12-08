@@ -3,13 +3,14 @@ package org.example;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 
-public class Enemy extends Circle {
+public class Enemy extends Circle{
     private int damage;
     private double health;
     private double speed;
+    private double damageReduction = 1;
     private int[][] path;
     private int gridSize;
-    private double cellProgress=0;
+
     private int position = 0;
     private boolean dead = false;
 
@@ -43,7 +44,7 @@ public class Enemy extends Circle {
     }
 
     public void takeDamage(int damage) {
-        health -= damage;
+        health -= damage*damageReduction;
         if(health<=0) dead = true;
     }
 
