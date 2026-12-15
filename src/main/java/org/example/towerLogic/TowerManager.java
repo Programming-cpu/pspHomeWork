@@ -13,15 +13,15 @@ import java.util.List;
 public class TowerManager {
 
     public static final int DEFAULT_TOWER_COST=5;
-    private Group root;
-    private List<Tower> towers =  new ArrayList<>();
-    private int gridSize;
-    private Arena arena;
+    private final Group root;
+    private final List<Tower> towers =  new ArrayList<>();
+    private final int gridSize;
+    private final Arena arena;
     private TowerType hoverTower=null;
     private Rectangle hoverRect;
-    private Player player;
-    private EnemyManager enemyManager;
-    private TowerFactory towerFactory = new TowerFactory();
+    private final Player player;
+    private final EnemyManager enemyManager;
+    private final TowerFactory towerFactory = new TowerFactory();
 
     public TowerManager(Group root, int  gridSize, Arena arena, Player player, EnemyManager enemyManager) {
         this.root = root;

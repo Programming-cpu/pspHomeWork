@@ -36,7 +36,7 @@ class TowerRedTest {
     @Test
     void testFireBullet_createsBulletWhenEnemyInRange() {
         Group root = new Group();
-        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1, null, 40);
+        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1);
         List<Enemy> enemies = new ArrayList<>();
         enemies.add(enemy);
         MockEnemyManager em = new MockEnemyManager(enemies);
@@ -49,26 +49,26 @@ class TowerRedTest {
     @Test
     void testFireBullet_noBulletIfEnemyTooFar() {
         Group root = new Group();
-        Enemy enemy = new Enemy(1000, 1000, 10, Color.RED, 5, 100, 1, null, 40);
+        Enemy enemy = new Enemy(1000, 1000, 10, Color.RED, 5, 100, 1);
         List<Enemy> enemies = new ArrayList<>();
         enemies.add(enemy);
         MockEnemyManager em = new MockEnemyManager(enemies);
         TowerRed tower = new TowerRed(80, 80, 40, 40, root, em, 40);
         tower.fireBullet(System.nanoTime());
-        assertEquals(0, root.getChildren().stream().filter(n -> n instanceof Bullet).count(), "Neturėtų būti sukurtų kulkų");
+        assertEquals(0, root.getChildren().stream().filter(Bullet.class::isInstance).count(), "Neturėtų būti sukurtų kulkų");
     }
 
 
     @Test
     void testManageBullets_removesBulletIfExitsRange() {
         Group root = new Group();
-        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1, null, 40);
+        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1);
         List<Enemy> enemies = new ArrayList<>();
         enemies.add(enemy);
         MockEnemyManager em = new MockEnemyManager(enemies);
         TowerRed tower = new TowerRed(80, 80, 40, 40, root, em, 40);
         tower.fireBullet(System.nanoTime());
-        assertEquals(1, root.getChildren().stream().filter(n -> n instanceof Bullet).count());
+        assertEquals(1, root.getChildren().stream().filter(Bullet.class::isInstance).count());
         Bullet bullet = tower.getBullets().getFirst();
         bullet.setX(1000);
         bullet.setY(1000);
@@ -80,7 +80,7 @@ class TowerRedTest {
     @Test
     void testCollision_reducesEnemyHealth() {
         Group root = new Group();
-        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1, null, 40);
+        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1);
         List<Enemy> enemies = new ArrayList<>();
         enemies.add(enemy);
         MockEnemyManager em = new MockEnemyManager(enemies);

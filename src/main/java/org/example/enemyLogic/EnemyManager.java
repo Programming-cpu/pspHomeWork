@@ -10,17 +10,19 @@ import org.example.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class EnemyManager {
     public static final int WAVE_DELAY = 5;
     public static final int TOTAL_WAVES = 10;
     private final List<Enemy> enemies = new ArrayList<>();
-    private int[] start;
-    private int[][] pathTiles;
-    private int gridSize;
-    private Group root;
-    private Player player;
+    private final int[] start;
+    private final int[][] pathTiles;
+    private final int gridSize;
+    private final Group root;
+    private final Player player;
     private boolean wavesComplete = false;
+    private final Random r = new Random();
 
     public EnemyManager(int[] start, int[][] pathTiles, int gridSize, Group root,  Player player) {
         this.start = start;
@@ -69,8 +71,8 @@ public class EnemyManager {
     }
 
     public void spawnEnemy(int waveId){
-        int speed = 5 + (int)(Math.random() * 11);
-        Enemy enemy = new Enemy((start[0]+2.5)*gridSize, (start[1]+2.5)*gridSize, (double)45/(0.5*speed), Color.RED, (int)Math.sqrt(2*waveId), 10*Math.sqrt(2*waveId)/(0.05*speed), speed, pathTiles, gridSize);
+        int speed = 5 + (r.nextInt() * 11);
+        Enemy enemy = new Enemy((start[0]+2.5)*gridSize, (start[1]+2.5)*gridSize, 45/(0.5*speed), Color.RED, (int)Math.sqrt(2.0*waveId), 10*Math.sqrt(2.0*waveId)/(0.05*speed), speed);
         enemies.add(enemy);
         root.getChildren().add(enemy);
     }
@@ -88,7 +90,7 @@ public class EnemyManager {
         wave.setOnFinished(e -> {
             if(waveId <=TOTAL_WAVES) {
                 PauseTransition nextWaveDelay = new PauseTransition(Duration.seconds(WAVE_DELAY));
-                nextWaveDelay.setOnFinished(ev -> spawnWave((int) (startEnemyCount + waveId / 4), startEnemyCount, waveId + 1));
+                nextWaveDelay.setOnFinished(ev -> spawnWave((startEnemyCount + waveId / 4), startEnemyCount, waveId + 1));
                 nextWaveDelay.play();
             }
             else {

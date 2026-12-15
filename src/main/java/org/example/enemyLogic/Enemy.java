@@ -4,23 +4,19 @@ import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 
 public class Enemy extends Circle{
-    private int damage;
+    private final int damage;
     private double health;
-    private double speed;
-    private double damageReduction = 1;
-    private int[][] path;
-    private int gridSize;
+    private final double speed;
+    private final double damageReduction = 1;
 
     private int position = 0;
     private boolean dead = false;
 
-    public Enemy(double centerX, double centerY, double radius, Paint fill, int damage, double health, double speed,  int[][] path,  int gridSize) {
+    public Enemy(double centerX, double centerY, double radius, Paint fill, int damage, double health, double speed) {
         super(centerX, centerY, radius, fill);
         this.damage = damage;
         this.health = health;
         this.speed = speed/10;
-        this.path=path;
-        this.gridSize = gridSize;
     }
 
     public int getDamage() {
