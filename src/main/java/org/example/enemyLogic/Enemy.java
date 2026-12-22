@@ -7,8 +7,6 @@ public class Enemy extends Circle{
     private final int damage;
     private double health;
     private final double speed;
-    private final double damageReduction = 1;
-
     private int position = 0;
     private boolean dead = false;
 
@@ -40,7 +38,7 @@ public class Enemy extends Circle{
     }
 
     public void takeDamage(int damage) {
-        health -= damage*damageReduction;
+        health -= damage;
         if(health<=0) dead = true;
     }
 

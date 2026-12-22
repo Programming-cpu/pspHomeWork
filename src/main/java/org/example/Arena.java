@@ -3,7 +3,6 @@ package org.example;
 import javafx.scene.Group;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import org.example.towerLogic.TowerManager;
 
@@ -14,15 +13,16 @@ import java.util.List;
 
 public class Arena {
     private final Window window;
-    private int gridSize;
-    private int[] start;
-    private String path;
-    private static int[][] pathTiles;
-    private ArrayList<int[]> towerTiles = new ArrayList<>();
+    private final int gridSize;
+    private final int[] start;
+    private final String path;
+    private final int[][] pathTiles;
+    private final ArrayList<int[]> towerTiles = new ArrayList<>();
     private final Group root;
-    private double mouseX, mouseY;
+    private double mouseX;
+    private double mouseY;
 
-    public Arena(Window window, int gridSize, Group root, Player player) throws IOException {
+    public Arena(Window window, int gridSize, Group root) throws IOException {
         List<String> arena = Utils.readArena("/arena1.txt");
         this.window = window;
         this.gridSize = gridSize;
@@ -37,11 +37,11 @@ public class Arena {
     }
 
     private int[][] createPathTiles(int gridSize) {
-        int[][] pathTiles = new int[path.length()+1][2];
+        int[][] tempPathTiles = new int[path.length()+1][2];
         int x = (start[0]+2)* gridSize;
         int y = (start[1]+2)* gridSize;
-        pathTiles[0][0] = x;
-        pathTiles[0][1] = y;
+        tempPathTiles[0][0] = x;
+        tempPathTiles[0][1] = y;
         for(int i=1; i<path.length()+1; i++){
             switch (path.charAt(i-1)){
                 case 'l':
@@ -57,10 +57,10 @@ public class Arena {
                     y+= gridSize;
                     break;
             }
-            pathTiles[i][0] = x;
-            pathTiles[i][1] = y;
+            tempPathTiles[i][0] = x;
+            tempPathTiles[i][1] = y;
         }
-        return pathTiles;
+        return tempPathTiles;
     }
 
     public void drawArena(){
@@ -74,15 +74,15 @@ public class Arena {
     }
 
     public double[] mouseCoordinatesForTower(){
-        if (mouseX > gridSize*3 && mouseX < 25*gridSize &&  mouseY > gridSize*3 && mouseY < gridSize*13) {
-            for (int[] kords : pathTiles) {
-                if (mouseX > kords[0] && mouseX < kords[0]+gridSize && mouseY > kords[1] && mouseY < kords[1]+gridSize) {
-                    return null;
+        if (isMouseInsideArena()) {
+            for (int[] pathTilesKords : pathTiles) {
+                if (isMouseOnTopOf(pathTilesKords)) {
+                    return new double[0];
                 }
             }
-            for (int[] kords : towerTiles) {
-                if (mouseX > kords[0] && mouseX < kords[0]+gridSize && mouseY > kords[1] && mouseY < kords[1]+gridSize) {
-                    return null;
+            for (int[] towerTilesKords : towerTiles) {
+                if (isMouseOnTopOf(towerTilesKords)) {
+                    return new double[0];
                 }
             }
             int x = (int)mouseX/gridSize;
@@ -90,13 +90,22 @@ public class Arena {
             towerTiles.add(new int[]{x*gridSize,y*gridSize});
             return new double[]{(x+0.05)*gridSize, (y+0.05)*gridSize};
         }
-        return null;
+        return new double[0];
     }
+
+    private boolean isMouseOnTopOf(int[] kords) {
+        return mouseX > kords[0] && mouseX < kords[0] + gridSize && mouseY > kords[1] && mouseY < kords[1] + gridSize;
+    }
+
+    private boolean isMouseInsideArena() {
+        return mouseX > gridSize * 3 && mouseX < 25 * gridSize && mouseY > gridSize * 3 && mouseY < gridSize * 13;
+    }
+
     public double[] mouseCoordinatesForHover(){
         return new double[]{mouseX, mouseY};
     }
 
-    public static int[][] getPathTiles() {
+    public int[][] getPathTiles() {
         return pathTiles;
     }
 

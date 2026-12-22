@@ -58,6 +58,19 @@ class TowerRedTest {
         assertEquals(0, root.getChildren().stream().filter(Bullet.class::isInstance).count(), "Neturėtų būti sukurtų kulkų");
     }
 
+    @Test
+    void shootRespectsFireRate() {
+        Group root = new Group();
+        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1);
+        MockEnemyManager em = new MockEnemyManager(List.of(enemy));
+        TowerRed tower = new TowerRed(80, 80, 40, 40, root, em, 40);
+
+        tower.shoot();
+        tower.shoot();
+
+        assertEquals(1, tower.getBullets().size());
+    }
+
 
     @Test
     void testManageBullets_removesBulletIfExitsRange() {
@@ -80,7 +93,7 @@ class TowerRedTest {
     @Test
     void testCollision_reducesEnemyHealth() {
         Group root = new Group();
-        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 100, 1);
+        Enemy enemy = new Enemy(100, 100, 10, Color.RED, 5, 15, 1);
         List<Enemy> enemies = new ArrayList<>();
         enemies.add(enemy);
         MockEnemyManager em = new MockEnemyManager(enemies);
@@ -90,6 +103,7 @@ class TowerRedTest {
         bullet.setX(enemy.getCenterX());
         bullet.setY(enemy.getCenterY());
         tower.manageBullets();
-        assertTrue(enemy.isDead() || enemy.getCenterX() == enemy.getCenterX(), "Turėjo sumažėti enemy health");
+        assertTrue(enemy.isDead(), "A bullet collision should apply tower damage");
+        assertTrue(tower.getBullets().isEmpty());
     }
 }

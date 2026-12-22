@@ -71,8 +71,8 @@ public class EnemyManager {
     }
 
     public void spawnEnemy(int waveId){
-        int speed = 5 + (r.nextInt() * 11);
-        Enemy enemy = new Enemy((start[0]+2.5)*gridSize, (start[1]+2.5)*gridSize, 45/(0.5*speed), Color.RED, (int)Math.sqrt(2.0*waveId), 10*Math.sqrt(2.0*waveId)/(0.05*speed), speed);
+        int speed = 7 + (r.nextInt(4) * 5);
+        Enemy enemy = new Enemy((start[0]+2.5)*gridSize, (start[1]+2.5)*gridSize, 45/(0.5*speed), Color.RED, (int)Math.sqrt(2.0*waveId), 10*Math.sqrt(3.0*waveId)/(0.05*speed), speed);
         enemies.add(enemy);
         root.getChildren().add(enemy);
     }

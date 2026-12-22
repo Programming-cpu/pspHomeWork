@@ -51,7 +51,7 @@ public class TowerManager {
 
     private void createTower(TowerType type){
         double[] mouseXY = arena.mouseCoordinatesForTower();
-        if (mouseXY!=null) {
+        if (mouseXY.length > 0) {
             if(!player.buyTower(DEFAULT_TOWER_COST)){
                 return;
             }

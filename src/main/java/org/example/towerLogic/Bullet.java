@@ -3,8 +3,8 @@ package org.example.towerLogic;
 import javafx.scene.shape.Rectangle;
 
 public class Bullet extends Rectangle {
-    private double dx;
-    private double dy;
+    private final double dx;
+    private final double dy;
 
     public Bullet(double x, double y, double width, double height, double dx, double dy) {
         super(x, y, width, height);

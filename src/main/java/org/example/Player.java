@@ -6,23 +6,17 @@ import javafx.scene.text.Text;
 
 public class Player {
 
-    public static final int HEALTH_TEXT_POSITION_X = 100;
-    public static final int HEALTH_TEXT_POSITION_Y = 50;
-    public static final int RESOURCES_TEXT_POSITION_X = 100;
-    public static final int RESOURCES_TEXT_POSITION_Y = 100;
     public static final int DEFAULT_FONT_SIZE = 24;
 
     private int hp;
     private int resources = 10;
     private boolean gameOver = false;
-    private Group root;
 
-    private final Text hpText = new Text(HEALTH_TEXT_POSITION_X, HEALTH_TEXT_POSITION_Y, "Health: " + hp);
-    private final Text resourcesText = new Text(RESOURCES_TEXT_POSITION_X, RESOURCES_TEXT_POSITION_Y, "Health: " + hp);
+    private final Text hpText = new Text();
+    private final Text resourcesText = new Text();
 
     public Player(int hp, Group root) {
         this.hp = hp;
-        this.root = root;
 
         hpText.setFill(Color.WHITE);
         hpText.setStyle("-fx-font-size: " + DEFAULT_FONT_SIZE + "px;");
@@ -54,7 +48,7 @@ public class Player {
     }
     public void managePlayer(){
         hpText.setText("Health: " + hp);
-        resourcesText.setText("resources: " + resources);
+        resourcesText.setText("Resources: " + resources);
     }
     public void addResources(){
         resources++;

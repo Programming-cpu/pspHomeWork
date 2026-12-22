@@ -37,7 +37,7 @@ public class Main extends Application {
         Window window = new Window(GRID_SIZE, HEIGHT, WIDTH, root, scene, gridCanvas, gc);
         window.initialize(stage);
         Player player =  new Player(PLAYER_HEALTH, root);
-        Arena arena = new Arena(window, GRID_SIZE, root, player);
+        Arena arena = new Arena(window, GRID_SIZE, root);
         arena.drawArena();
         EnemyManager enemyManager = new EnemyManager(arena.getStart(), arena.getPathTiles(), GRID_SIZE, root, player);
         enemyManager.spawnWave(DIFF_START_ENEMY_COUNT, DIFF_START_ENEMY_COUNT, DIFF_SCALING_POINT);

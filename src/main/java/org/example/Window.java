@@ -10,13 +10,13 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class Window {
-    private int gridSize;
-    private int height;
-    private int width;
-    private Group root;
-    private Scene scene;
-    private Canvas canvas;
-    private GraphicsContext graphicsContext;
+    private final int gridSize;
+    private final int height;
+    private final int width;
+    private final Group root;
+    private final Scene scene;
+    private final Canvas canvas;
+    private final GraphicsContext graphicsContext;
 
     public Window(int gridSize, int height, int width, Group root, Scene scene, Canvas canvas, GraphicsContext graphicsContext) {
         this.gridSize = gridSize;

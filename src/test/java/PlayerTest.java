@@ -36,6 +36,7 @@ public class PlayerTest {
         Group root = new Group();
         Player player = new Player(10, root);
         player.takeDamage(10);
+        player.managePlayer();
         assertEquals("Health: 0", player.getHpText().getText());
         assertTrue(player.isGameOver());
     }
@@ -46,7 +47,7 @@ public class PlayerTest {
         Player player = new Player(20, root);
         player.addResources();
         player.managePlayer();
-        assertEquals("resources: 11", player.getResourcesText().getText());
+        assertEquals("Resources: 11", player.getResourcesText().getText());
     }
 
     @Test
@@ -56,7 +57,7 @@ public class PlayerTest {
         boolean bought = player.buyTower(5);
         player.managePlayer();
         assertTrue(bought);
-        assertEquals("resources: 5", player.getResourcesText().getText());
+        assertEquals("Resources: 5", player.getResourcesText().getText());
     }
 
     @Test
@@ -66,6 +67,6 @@ public class PlayerTest {
         boolean bought = player.buyTower(50);
         player.managePlayer();
         assertFalse(bought);
-        assertEquals("resources: 10", player.getResourcesText().getText());
+        assertEquals("Resources: 10", player.getResourcesText().getText());
     }
 }
