@@ -17,6 +17,18 @@ public class Enemy extends Circle{
         this.speed = speed/10;
     }
 
+    public void stepTowards(double targetX, double targetY) {
+        double dx = targetX - getCenterX();
+        double dy = targetY - getCenterY();
+        double distance = Math.hypot(dx, dy);
+        if (distance < speed) {
+            move();
+            return;
+        }
+        setCenterX(getCenterX() + dx / distance * speed);
+        setCenterY(getCenterY() + dy / distance * speed);
+    }
+
     public int getDamage() {
         return damage;
     }

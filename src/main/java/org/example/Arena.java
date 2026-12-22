@@ -15,7 +15,6 @@ public class Arena {
     private final Window window;
     private final int gridSize;
     private final int[] start;
-    private final String path;
     private final int[][] pathTiles;
     private final ArrayList<int[]> towerTiles = new ArrayList<>();
     private final Group root;
@@ -32,36 +31,9 @@ public class Arena {
                 Integer.parseInt(parts[0]),
                 Integer.parseInt(parts[1])
         };
-        this.path = arena.getLast();
-        this.pathTiles = createPathTiles(gridSize);
+        this.pathTiles = new PathBuilder(gridSize).build(start, arena.getLast());
     }
 
-    private int[][] createPathTiles(int gridSize) {
-        int[][] tempPathTiles = new int[path.length()+1][2];
-        int x = (start[0]+2)* gridSize;
-        int y = (start[1]+2)* gridSize;
-        tempPathTiles[0][0] = x;
-        tempPathTiles[0][1] = y;
-        for(int i=1; i<path.length()+1; i++){
-            switch (path.charAt(i-1)){
-                case 'l':
-                    x-= gridSize;
-                    break;
-                case 'r':
-                    x+= gridSize;
-                    break;
-                case 'u':
-                    y-= gridSize;
-                    break;
-                case 'd':
-                    y+= gridSize;
-                    break;
-            }
-            tempPathTiles[i][0] = x;
-            tempPathTiles[i][1] = y;
-        }
-        return tempPathTiles;
-    }
 
     public void drawArena(){
         window.drawGrid();

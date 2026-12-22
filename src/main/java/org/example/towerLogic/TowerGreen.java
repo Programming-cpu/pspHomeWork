@@ -26,38 +26,28 @@ public class TowerGreen extends Tower {
 
     @Override
     protected void fireBullet(long now) {
-        for(Enemy e: enemyManager.getEnemies()){
-            double dx = e.getCenterX() - centerX;
-            double dy = e.getCenterY() - centerY;
-            double dist = Math.sqrt(dx*dx + dy*dy);
-            if(dist <= range*gridSize){
-                if(!aoeAnimating){
-                    playAoeWave(towerRange, range * gridSize);
-                    lastShotTime = now;
-                }
-                e.takeDamage(damage);
+        boolean hit = false;
+        for (Enemy enemy : enemyManager.getEnemies()) {
+            if (isInRange(enemy.getCenterX(), enemy.getCenterY())) {
+                enemy.takeDamage(damage);
+                hit = true;
             }
+        }
+        if (hit) {
+            startAoeWave();
+            lastShotTime = now;
         }
     }
 
-    private void playAoeWave(Circle circle, double maxRadius) {
-        circle.setRadius(0);
-        circle.setOpacity(1.0);
-        Timeline tl = new Timeline(
+    private void startAoeWave() {
+        Timeline wave = new Timeline(
                 new KeyFrame(Duration.ZERO,
-                        new KeyValue(circle.radiusProperty(), 0),
-                        new KeyValue(circle.opacityProperty(), 1)
-                ),
+                        new KeyValue(towerRange.radiusProperty(), 0),
+                        new KeyValue(towerRange.opacityProperty(), 1)),
                 new KeyFrame(Duration.seconds(0.5),
-                        new KeyValue(circle.radiusProperty(), maxRadius),
-                        new KeyValue(circle.opacityProperty(), 0)
-                )
-        );
-        tl.setOnFinished(e -> {
-            aoeAnimating = false;
-        });
-        tl.setCycleCount(1);
-        tl.play();
+                        new KeyValue(towerRange.radiusProperty(), range * gridSize),
+                        new KeyValue(towerRange.opacityProperty(), 0)));
+        wave.play();
     }
 
 }

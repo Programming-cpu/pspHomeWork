@@ -55,10 +55,12 @@ public abstract class Tower extends Rectangle {
         }
     }
 
-    protected double getDistance(Bullet bullet) {
-        double dx = bullet.getX() - centerX;
-        double dy = bullet.getY() - centerY;
-        return Math.sqrt(dx*dx + dy*dy);
+    protected double distanceTo(double x, double y) {
+        return Math.hypot(x - centerX, y - centerY);
+    }
+
+    protected boolean isInRange(double x, double y) {
+        return distanceTo(x, y) <= range * gridSize;
     }
 
 

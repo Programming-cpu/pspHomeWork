@@ -42,32 +42,35 @@ public class EnemyManager {
 
     public void moveEnemies() {
         List<Enemy> toRemove = new ArrayList<>();
-        for (Enemy e: enemies) {
-            double targetX=pathTiles[e.getPosition()][0]+0.5*gridSize;
-            double targetY=pathTiles[e.getPosition()][1]+0.5*gridSize;
-
-            double dx = targetX - e.getCenterX();
-            double dy = targetY - e.getCenterY();
-            double distance = Math.sqrt(dx*dx + dy*dy);
-
-            if (distance < e.getSpeed()) {
-                e.move();
-                if (e.getPosition() > pathTiles.length - 1) {
-                    toRemove.add(e);
-                    player.takeDamage(e.getDamage());
-                }
-            }
-            else if(e.isDead()){
-                toRemove.add(e);
-                player.addResources();
-            }
-            else {
-                e.setCenterX(e.getCenterX() + dx / distance * e.getSpeed());
-                e.setCenterY(e.getCenterY() + dy / distance * e.getSpeed());
+        for (Enemy enemy : enemies) {
+            if (updateEnemy(enemy)) {
+                toRemove.add(enemy);
             }
         }
         enemies.removeAll(toRemove);
         root.getChildren().removeAll(toRemove);
+    }
+
+    private boolean updateEnemy(Enemy enemy) {
+        if (enemy.isDead()) {
+            player.addResources();
+            return true;
+        }
+        moveAlongPath(enemy);
+        if (hasReachedEnd(enemy)) {
+            player.takeDamage(enemy.getDamage());
+            return true;
+        }
+        return false;
+    }
+
+    private void moveAlongPath(Enemy enemy) {
+        int[] tile = pathTiles[enemy.getPosition()];
+        enemy.stepTowards(tile[0] + 0.5 * gridSize, tile[1] + 0.5 * gridSize);
+    }
+
+    private boolean hasReachedEnd(Enemy enemy) {
+        return enemy.getPosition() >= pathTiles.length;
     }
 
     public void spawnEnemy(int waveId){

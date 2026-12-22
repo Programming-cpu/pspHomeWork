@@ -12,18 +12,26 @@ public class Player {
     private int resources = 10;
     private boolean gameOver = false;
 
-    private final Text hpText = new Text();
-    private final Text resourcesText = new Text();
+    private final Text hpText = new Text("Health: " + 0);
+    private final Text resourcesText = new Text("Resources:" + 0);
+    public static final int HEALTH_TEXT_POSITION_X = 100;
+    public static final int HEALTH_TEXT_POSITION_Y = 50;
+    public static final int RESOURCES_TEXT_POSITION_X = 100;
+    public static final int RESOURCES_TEXT_POSITION_Y = 100;
 
     public Player(int hp, Group root) {
         this.hp = hp;
 
         hpText.setFill(Color.WHITE);
         hpText.setStyle("-fx-font-size: " + DEFAULT_FONT_SIZE + "px;");
+        hpText.setX(HEALTH_TEXT_POSITION_X);
+        hpText.setY(HEALTH_TEXT_POSITION_Y);
         root.getChildren().add(hpText);
 
         resourcesText.setFill(Color.WHITE);
         resourcesText.setStyle("-fx-font-size: " + DEFAULT_FONT_SIZE + "px;");
+        resourcesText.setX(RESOURCES_TEXT_POSITION_X);
+        resourcesText.setY(RESOURCES_TEXT_POSITION_Y);
         root.getChildren().add(resourcesText);
     }
 
